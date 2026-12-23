@@ -103,6 +103,20 @@
 }
 
 @media only screen and (min-width: 600px) and (hover: hover) and (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"],
+  html.has-custom-cursor summary,
+  html.has-custom-cursor select {
+    cursor: none !important;
+  }
+  html.has-custom-cursor input[type="text"],
+  html.has-custom-cursor input[type="email"],
+  html.has-custom-cursor textarea {
+    cursor: text !important;
+  }
   .cursor-main.is-visible {
     --size: 50px;
     opacity: 1;

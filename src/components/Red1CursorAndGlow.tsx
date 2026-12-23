@@ -17,6 +17,8 @@ export function Red1CursorAndGlow() {
     if (!cursor || reduced) return;
     if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
 
+    document.documentElement.classList.add("has-custom-cursor");
+
     let mouseX = -100;
     let mouseY = -100;
     let curX = -100;
@@ -60,6 +62,7 @@ export function Red1CursorAndGlow() {
     raf = window.requestAnimationFrame(tick);
 
     return () => {
+      document.documentElement.classList.remove("has-custom-cursor");
       window.cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onDown);

@@ -13,8 +13,7 @@ interface WorkItem {
   tools: string;
   href: string;
   external?: boolean;
-  type: "image" | "setu" | "securescan" | "nearsense" | "adengine";
-  image?: string;
+  image: string;
   badge?: string;
 }
 
@@ -25,8 +24,7 @@ const WORK_ITEMS: WorkItem[] = [
     category: "Zero-Cloud Rust P2P",
     tools: "Rust, Tauri v2, React 19, Kotlin, BLAKE3, X25519, ChaCha20",
     href: "/work/hyperdrop",
-    type: "image",
-    image: "/work/hyperdrop/sending.png",
+    image: "/work/cards/hyperdrop.jpg",
   },
   {
     num: "02",
@@ -34,7 +32,7 @@ const WORK_ITEMS: WorkItem[] = [
     category: "Offline Disaster Relay",
     tools: "Flutter, Kotlin, BLE, Wi-Fi Direct, FastAPI, React",
     href: "/work/setu",
-    type: "setu",
+    image: "/work/cards/setu.jpg",
   },
   {
     num: "03",
@@ -42,7 +40,7 @@ const WORK_ITEMS: WorkItem[] = [
     category: "Security · OWASP 2025",
     tools: "Python 3, FastAPI, Nuclei, SSLyze, WhatWeb, ReportLab, SARIF",
     href: "/work/securescan",
-    type: "securescan",
+    image: "/work/cards/securescan.jpg",
     badge: "★ 1st Place · Spirit 3.0",
   },
   {
@@ -51,7 +49,7 @@ const WORK_ITEMS: WorkItem[] = [
     category: "Acoustic P2P Ranging",
     tools: "Kotlin, Jetpack Compose, BLE, TW-ToF (82 unit tests)",
     href: "/#contact",
-    type: "nearsense",
+    image: "/work/cards/nearsense.jpg",
   },
   {
     num: "05",
@@ -60,94 +58,9 @@ const WORK_ITEMS: WorkItem[] = [
     tools: "TypeScript, React, Remotion, FastAPI, FFmpeg",
     href: "https://github.com/Entropy-Studios01/adengine",
     external: true,
-    type: "adengine",
+    image: "/work/cards/adengine.jpg",
   },
 ];
-
-function WorkVisual({ item }: { item: WorkItem }) {
-  if (item.type === "image" && item.image) {
-    return (
-      <div className="red1-work-media">
-        <Image src={item.image} alt={`${item.title} preview`} fill sizes="460px" className="object-cover" />
-      </div>
-    );
-  }
-  if (item.type === "setu") {
-    return (
-      <div className="red1-work-media flex flex-col justify-between bg-[linear-gradient(135deg,#181124_0%,#0c0910_100%)] p-5">
-        <div className="flex items-center justify-between font-mono-label text-[10px] text-[var(--accent)]">
-          <span>BLE + WI-FI DIRECT</span>
-          <span className="text-[var(--ok)]">27 INVARIANTS PASS</span>
-        </div>
-        <div className="flex items-center justify-center gap-4">
-          <div className="w-24 rounded-xl border border-[var(--border-strong)] bg-[#0f0b14] p-3 text-center">
-            <div className="mx-auto mb-1.5 grid h-10 w-10 place-items-center rounded-full bg-[var(--accent)] text-xs font-bold text-[#120c18]">SOS</div>
-            <p className="font-mono-label text-[9px] text-[var(--muted)]">HOP 1 · BLE</p>
-          </div>
-          <span className="font-mono-label text-xs text-[var(--accent)]">→→</span>
-          <div className="w-32 space-y-1.5 rounded-xl border border-[var(--border)] bg-[#0f0b14] p-2.5">
-            <div className="rounded bg-[#f26d6d]/20 px-2 py-1 font-mono-label text-[9px] text-[#f26d6d]">CRITICAL · SOS</div>
-            <div className="rounded bg-[var(--accent)]/20 px-2 py-1 font-mono-label text-[9px] text-[var(--accent)]">HIGH · SHELTER</div>
-            <div className="rounded bg-[var(--ok)]/20 px-2 py-1 font-mono-label text-[9px] text-[var(--ok)]">EDGE UPLINK</div>
-          </div>
-        </div>
-        <div className="font-mono-label text-[10px] text-[var(--muted)]">1 / 2 / 3 / 5 / 10-device harness</div>
-      </div>
-    );
-  }
-  if (item.type === "securescan") {
-    return (
-      <div className="red1-work-media grid grid-cols-2 gap-2 bg-[#110d17] p-2.5">
-        <div className="relative overflow-hidden rounded border border-[var(--border)] bg-white">
-          <Image src="/work/securescan/finguard-index.png" alt="FinGuard QR Check" fill sizes="220px" className="object-cover object-top" />
-        </div>
-        <div className="relative overflow-hidden rounded border border-[var(--border)] bg-white">
-          <Image src="/work/securescan/finguard-diff.png" alt="FinGuard Payee Mismatch Diff" fill sizes="220px" className="object-cover object-top" />
-        </div>
-        {item.badge ? (
-          <span className="font-mono-label absolute bottom-2 left-2 rounded-full bg-[var(--accent)] px-2.5 py-1 text-[10px] font-bold text-[#120c18]">
-            {item.badge}
-          </span>
-        ) : null}
-      </div>
-    );
-  }
-  if (item.type === "nearsense") {
-    return (
-      <div className="red1-work-media flex flex-col justify-between bg-[linear-gradient(135deg,#191229_0%,#0c0910_100%)] p-5">
-        <div className="font-mono-label flex justify-between text-[10px] text-[var(--accent)]">
-          <span>ACOUSTIC TW-ToF</span>
-          <span>82 TESTS</span>
-        </div>
-        <div className="flex items-center justify-center gap-3">
-          {[48, 72, 96].map((sz, i) => (
-            <span
-              key={sz}
-              className="rounded-full border border-[var(--accent)]/50"
-              style={{ width: sz, height: sz, opacity: 0.3 + i * 0.25, position: i === 2 ? "relative" : "absolute" }}
-            />
-          ))}
-          <span className="relative font-mono-label text-xs font-bold text-[var(--text)]">CHIRP</span>
-        </div>
-        <div className="font-mono-label text-[10px] text-[var(--muted)]">Zero-budget Android P2P ranging</div>
-      </div>
-    );
-  }
-  return (
-    <div className="red1-work-media flex flex-col justify-between bg-[linear-gradient(135deg,#1d142c_0%,#0c0910_100%)] p-5">
-      <div className="font-mono-label flex justify-between text-[10px] text-[var(--accent)]">
-        <span>REMOTION + FFMPEG</span>
-        <span>ENTROPY ORG</span>
-      </div>
-      <div className="space-y-2">
-        <div className="h-3 w-4/5 rounded bg-[var(--accent)]/60" />
-        <div className="h-3 w-3/5 rounded bg-white/20" />
-        <div className="h-3 w-11/12 rounded bg-[var(--accent-deep)]/55" />
-      </div>
-      <div className="font-mono-label text-[10px] text-[var(--muted)]">Multi-track timelines · LUT grading · Batch render</div>
-    </div>
-  );
-}
 
 export function Red1WorkTrack() {
   const trackRef = useRef<HTMLDivElement | null>(null);
@@ -195,7 +108,21 @@ export function Red1WorkTrack() {
                   <span>{item.tools}</span>
                 </div>
               </div>
-              <WorkVisual item={item} />
+
+              <div className="red1-work-media">
+                <Image
+                  src={item.image}
+                  alt={`${item.title} showcase artwork`}
+                  fill
+                  sizes="(min-width: 768px) 480px, 86vw"
+                  className="object-cover"
+                />
+                {item.badge ? (
+                  <span className="font-mono-label absolute bottom-2.5 left-2.5 rounded-full bg-[var(--accent)] px-3 py-1 text-[10px] font-bold text-[#120c18] shadow-lg">
+                    {item.badge}
+                  </span>
+                ) : null}
+              </div>
             </>
           );
 
