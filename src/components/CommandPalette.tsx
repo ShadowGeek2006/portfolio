@@ -54,7 +54,7 @@ const DEFAULT_COMMANDS: PaletteCommand[] = [
     label: "AdEngine (Programmatic Video Ads)",
     group: "Lab",
     hint: "Remotion + FastAPI",
-    href: "https://github.com/Entropy-Studios01/adengine",
+    href: "https://github.com/ShadowGeek2006/adengine",
     external: true,
   },
   {

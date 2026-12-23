@@ -2,7 +2,7 @@
   "project": "SETU: offline disaster-response mesh",
   "slug": "setu",
   "verification": "self-reported",
-  "repository": "https://github.com/Entropy-Studios01/SETU",
+  "repository": "https://github.com/ShadowGeek2006/SETU",
   "environment": {
     "stack": "Flutter (Dart), Kotlin, BLE, Wi-Fi Direct, FastAPI, React",
     "test_harness": "In-process Dart mesh transport harness (mesh_harness_test.dart)"

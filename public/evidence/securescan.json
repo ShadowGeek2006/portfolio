@@ -2,7 +2,7 @@
   "project": "SecureScan+ & FinGuard",
   "slug": "securescan",
   "verification": "self-reported",
-  "repository": "https://github.com/Entropy-Studios01/secure_scan_v1.3",
+  "repository": "https://github.com/ShadowGeek2006/secure_scan_v1.3",
   "environment": {
     "runtime": "Python 3 + FastAPI + Nuclei / WhatWeb / SSLyze",
     "test_mode": "Offline pytest suite (no external network calls)"

@@ -11,7 +11,7 @@
           "ownership": "Solo",
           "stack": ["Kotlin", "Jetpack Compose", "BLE", "Acoustic TW-ToF"],
           "summary": "Zero-budget Android P2P ranging app using BLE discovery and acoustic Two-Way Time-of-Flight chirps with 82 unit tests.",
-          "repo": null
+          "repo": "https://github.com/ShadowGeek2006/NearSense"
         }
       ]
     },
@@ -26,7 +26,7 @@
           "ownership": "Entropy-Studios01 (team)",
           "stack": ["TypeScript", "React", "Remotion", "FastAPI", "FFmpeg"],
           "summary": "Programmatic video ad platform with multi-track timelines, keyframing, LUT grading, and batch rendering.",
-          "repo": "https://github.com/Entropy-Studios01/adengine"
+          "repo": "https://github.com/ShadowGeek2006/adengine"
         },
         {
           "name": "AI Video Engine",

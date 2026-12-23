@@ -2,7 +2,7 @@
   "project": "HyperDrop",
   "slug": "hyperdrop",
   "verification": "self-reported",
-  "repository": "https://github.com/Entropy-Studios01/hyperdrop",
+  "repository": "https://github.com/ShadowGeek2006/hyperdrop",
   "environment": {
     "os": "Windows 11 x86_64 (AVX2)",
     "network": "Physical Wi-Fi adapter socket 25.20.9.64 (loopback bypassed) + Android 15 emulator",

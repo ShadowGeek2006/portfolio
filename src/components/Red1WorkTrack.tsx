@@ -48,7 +48,8 @@ const WORK_ITEMS: WorkItem[] = [
     title: "NearSense",
     category: "Acoustic P2P Ranging",
     tools: "Kotlin, Jetpack Compose, BLE, TW-ToF (82 unit tests)",
-    href: "/#contact",
+    href: "https://github.com/ShadowGeek2006/NearSense",
+    external: true,
     image: "/work/cards/nearsense.jpg",
   },
   {
@@ -56,7 +57,7 @@ const WORK_ITEMS: WorkItem[] = [
     title: "AdEngine",
     category: "Media Automation",
     tools: "TypeScript, React, Remotion, FastAPI, FFmpeg",
-    href: "https://github.com/Entropy-Studios01/adengine",
+    href: "https://github.com/ShadowGeek2006/adengine",
     external: true,
     image: "/work/cards/adengine.jpg",
   },
