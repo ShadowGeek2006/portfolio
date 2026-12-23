@@ -1,0 +1,7 @@
+.playwright-browsers
+.preview
+.next
+node_modules
+.git
+docs
+scripts/check-visual.mjs
