@@ -1,0 +1,97 @@
+{
+  "clusters": [
+    {
+      "id": "offline-mobile",
+      "label": "Offline & mobile",
+      "description": "Peer-to-peer connectivity and sensing without cell service or cloud relays.",
+      "items": [
+        {
+          "name": "NearSense",
+          "status": "Prototype",
+          "ownership": "Solo",
+          "stack": ["Kotlin", "Jetpack Compose", "BLE", "Acoustic TW-ToF"],
+          "summary": "Zero-budget Android P2P ranging app using BLE discovery and acoustic Two-Way Time-of-Flight chirps with 82 unit tests.",
+          "repo": null
+        }
+      ]
+    },
+    {
+      "id": "media-automation",
+      "label": "Media automation",
+      "description": "Local and programmatic pipelines turning raw scripts or long streams into rendered video.",
+      "items": [
+        {
+          "name": "AdEngine",
+          "status": "Prototype",
+          "ownership": "Entropy-Studios01 (team)",
+          "stack": ["TypeScript", "React", "Remotion", "FastAPI", "FFmpeg"],
+          "summary": "Programmatic video ad platform with multi-track timelines, keyframing, LUT grading, and batch rendering.",
+          "repo": "https://github.com/Entropy-Studios01/adengine"
+        },
+        {
+          "name": "AI Video Engine",
+          "status": "Prototype",
+          "ownership": "Solo",
+          "stack": ["Python", "Gemini 2.5 Flash", "faster-whisper", "Playwright", "NVENC"],
+          "summary": "Automated 9:16 and 16:9 pipeline combining LLM scripts, edge-tts narration, word-level subtitles, and Playwright capture.",
+          "repo": null
+        },
+        {
+          "name": "LOBBY Clipper",
+          "status": "Prototype",
+          "ownership": "Entropy-Studios01 (team)",
+          "stack": ["Python", "yt-dlp", "OpenCV", "FFmpeg"],
+          "summary": "Zero-API-cost desktop tool converting long YouTube videos into framed 1080×1920 shorts using loudness & replay signals.",
+          "repo": "https://github.com/Entropy-Studios01/lobby-clipper"
+        }
+      ]
+    },
+    {
+      "id": "agents-tooling",
+      "label": "Agents & tooling",
+      "description": "Autonomous controllers, dual-agent verification harnesses, and local operator tools.",
+      "items": [
+        {
+          "name": "AI Commander",
+          "status": "Research",
+          "ownership": "Solo",
+          "stack": ["Python", "Pygame-CE", "OpenCV", "DirectInput", "MJPEG"],
+          "summary": "Pareto-evolutionary tactical game agent with contour threat perception, Win32 DirectInput, and live MJPEG telemetry.",
+          "repo": null
+        },
+        {
+          "name": "Dual-Agent Orchestrator",
+          "status": "Prototype",
+          "ownership": "Solo",
+          "stack": ["Python", "SQLite", "agy CLI", "OpenAI API"],
+          "summary": "Deterministic FSM pairing harness coordinating a coding agent and an independent reviewer with evidence checks.",
+          "repo": null
+        },
+        {
+          "name": "AGY Remote",
+          "status": "Prototype",
+          "ownership": "Solo",
+          "stack": ["Python", "SQLite", "xterm.js"],
+          "summary": "PC-wide Antigravity session tracker and mobile transcript bridge for inspecting running CLI agents remotely.",
+          "repo": "https://github.com/ShadowGeek2006/Agy-Android-Bridge"
+        },
+        {
+          "name": "Project Echo",
+          "status": "Prototype",
+          "ownership": "Solo",
+          "stack": ["Python", "REST", "SSE"],
+          "summary": "Autonomous conversational companion architecture with multi-tier memory, personality archetypes, and SSE streaming.",
+          "repo": null
+        },
+        {
+          "name": "CTRL+Z",
+          "status": "Prototype",
+          "ownership": "Entropy-Studios01 (team)",
+          "stack": ["ES Modules", "Unity URP"],
+          "summary": "Narrative game vertical slice separating a unit-tested JS engine from a phone-OS UI.",
+          "repo": "https://github.com/Entropy-Studios01/ctrlz-game"
+        }
+      ]
+    }
+  ]
+}

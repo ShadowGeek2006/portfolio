@@ -1,0 +1,71 @@
+---
+title: "SecureScan+ & FinGuard"
+slug: securescan
+order: 3
+tagline: "1st Place winner at Spirit 3.0 Buildathon — modular OWASP Top 10 (2025) web security scanner paired with an evidence-first UPI QR and payment-page verifier."
+status: "Prototype"
+ownership: "Entropy-Studios01 (5-person team) · 1st Place, Spirit 3.0 Buildathon"
+thread: "Runs without supervision"
+role: "Core architecture & security hardening"
+year: "2026"
+stack: ["Python 3", "FastAPI", "Nuclei", "WhatWeb", "SSLyze", "Jinja2", "ReportLab", "Matplotlib"]
+links:
+  repo: "https://github.com/Entropy-Studios01/secure_scan_v1.3"
+metrics:
+  - { label: "Scan profiles", value: "4 tiers (Quick, Deep, Full Spectrum, Brahmastra)", verified: true, provenance: "Configured via SCAN_LEVELS tiers in scanner/ with typed confirmation before aggressive scans." }
+  - { label: "Report formats", value: "SARIF, HTML, PDF, CSV, TXT, JSON", verified: true, provenance: "Generated from one normalized shared-context report model (Jinja2, ReportLab, Matplotlib, SARIF)." }
+  - { label: "Reporting unit tests", value: "26 offline tests (pytest)", verified: true, provenance: "Offline pytest suite verifying reporting output and risk scoring without external network calls." }
+  - { label: "SSRF defense", value: "IPv4/IPv6 validation + DNS pinning before connect", verified: true, provenance: "Enforced by SafeFetcher URL validator blocking private/cloud-metadata IP ranges before socket connect." }
+cover: "/work/securescan/finguard-index.png"
+screenshots:
+  - { src: "/work/securescan/finguard-index.png", alt: "SecureScan FinGuard mobile assessment start screen", caption: "FinGuard mobile entry screen for authorized payment-page & UPI QR verification." }
+  - { src: "/work/securescan/finguard-diff.png", alt: "SecureScan FinGuard payee mismatch finding view", caption: "Deterministic comparison surfacing a UPI QR destination mismatch." }
+---
+
+## The problem
+
+Small website owners and junior developers rarely verify security headers, TLS configuration, or third-party scripts before shipping. Heavy enterprise scanners are complex and expensive, while raw CLI output leaves non-specialists guessing what to fix first. Alongside web posture, UPI payment pages face a specific fraud vector: swapped QR codes or altered payment URIs.
+
+## Constraints
+
+- **Authorized-only scanning:** every scan path must enforce explicit target authorization, SSRF filtering, and DNS pinning to prevent server-side request forgery against private or cloud-metadata IPs.
+- **Honest "AI-assisted" boundaries:** recommendations come from a deterministic, auditable rule/knowledge-base engine—never hallucinated LLM claims.
+- **No external runtime dependency for core tests:** the 26 reporting tests must pass offline without network calls.
+- **Responsible disclosure:** demos run strictly against deliberately vulnerable local/authorized targets, never arbitrary third-party websites.
+
+## What I built
+
+- **Linear, stateless scanning pipeline** in `scanner/` (URL Validator → Request Handler with DNS pinning → Header & TLS Analyzer → Technology Detector → Nuclei/WhatWeb/SSLyze runners → Rule Engine → Recommender).
+- **Multi-tier FastAPI Cyber Command Center** with `POST /authorize` gating, job queueing, live progress, and typed confirmation before aggressive scans.
+- **Shared-context reporting engine** outputting consistent TXT, Jinja2 HTML, ReportLab PDF, Matplotlib charts, CSV, and SARIF reports from one normalized data model.
+- **FinGuard companion module** (`Entropy-Studios01/secure-scan-finguard`) running isolated child-process checks over a single replayable `SafeFetcher` capture to verify payment-page headers, script baselines, and UPI QR/URI payee parity.
+
+## How it works
+
+<ArchitectureDiagram id="securescan" />
+
+## Result
+
+<Metrics />
+
+During development, direct testing uncovered and fixed several silent defects: an average-based risk formula that kept scores stuck at 68 regardless of finding volume, IPv6-first resolution failures (`ENETUNREACH`), and unmapped WhatWeb plugins being dropped before reaching the report.
+
+## What I'd do differently
+
+- **Guard `HeaderAnalyzer.analyze(None)` from day one:** when an upstream HTTP request fails (e.g., 403 or timeout), skipping header analysis avoids reporting missing headers as confirmed findings.
+- **Share a single target-capability flag across CLI and Web runners:** keeping `SCAN_LEVELS["extra_tools"]` enforced in one shared orchestrator prevents CLI/web drift.
+
+## Engineering decisions & rejected alternatives
+
+| Decision | Alternative rejected | Reason |
+| --- | --- | --- |
+| DNS pinning + IPv4/IPv6 validation | Basic URL string allowlist | Prevents DNS-rebinding SSRF against private or cloud-metadata IP ranges. |
+| Deterministic rule/KB recommender | LLM-generated remediation prose | Keeps findings auditable, repeatable, and free of hallucinated security advice. |
+| One normalized report context | Separate per-format exporters | Prevents risk-score drift across SARIF, HTML, PDF, CSV, TXT, and JSON outputs. |
+| Isolated FinGuard child process | In-process plugin imports | Isolates third-party/payment-page parsing over a single `SafeFetcher` capture. |
+
+## Links
+
+- SecureScan v1.3 repo: [Entropy-Studios01/secure_scan_v1.3](https://github.com/Entropy-Studios01/secure_scan_v1.3)
+- FinGuard repo: [Entropy-Studios01/secure-scan-finguard](https://github.com/Entropy-Studios01/secure-scan-finguard)
+- Demo video (against local vulnerable target): [TODO: add recorded local demo link]

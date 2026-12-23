@@ -1,0 +1,25 @@
+{
+  "project": "SecureScan+ & FinGuard",
+  "slug": "securescan",
+  "verification": "self-reported",
+  "repository": "https://github.com/Entropy-Studios01/secure_scan_v1.3",
+  "environment": {
+    "runtime": "Python 3 + FastAPI + Nuclei / WhatWeb / SSLyze",
+    "test_mode": "Offline pytest suite (no external network calls)"
+  },
+  "methodology": [
+    "Automated pytest suite validating normalized reporting outputs across TXT, HTML, PDF, CSV, JSON, and SARIF.",
+    "SafeFetcher unit checks validating private IPv4/IPv6 blocking and DNS pinning before socket connect.",
+    "FinGuard isolated child-process verification over captured payment-page and UPI QR fixtures."
+  ],
+  "results": [
+    { "metric": "Scan profiles", "value": "4 tiers (Quick, Deep, Full Spectrum, Brahmastra)" },
+    { "metric": "Report formats", "value": "SARIF, HTML, PDF, CSV, TXT, JSON" },
+    { "metric": "Offline reporting tests", "value": "26 pytest assertions passing" },
+    { "metric": "SSRF defense", "value": "IPv4/IPv6 private-range block + DNS pinning" }
+  ],
+  "limitations": [
+    "External scanner binaries (Nuclei, WhatWeb, SSLyze) are optional host dependencies in full-spectrum tiers.",
+    "Public demos are restricted to deliberately vulnerable local targets."
+  ]
+}

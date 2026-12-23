@@ -1,0 +1,22 @@
+{
+  "project": "SETU: offline disaster-response mesh",
+  "slug": "setu",
+  "verification": "self-reported",
+  "repository": "https://github.com/Entropy-Studios01/SETU",
+  "environment": {
+    "stack": "Flutter (Dart), Kotlin, BLE, Wi-Fi Direct, FastAPI, React",
+    "test_harness": "In-process Dart mesh transport harness (mesh_harness_test.dart)"
+  },
+  "methodology": [
+    "Unit invariant suite verifying AdaptiveTtl hop decay and PriorityRelayQueue CRITICAL packet ordering with capped aging.",
+    "Simulated multi-node topology runs (1, 2, 3, 5, and 10 devices) testing disconnect-during-relay and unsigned/replayed packet rejection."
+  ],
+  "results": [
+    { "metric": "Routing & queue invariants", "value": "27 assertions passing" },
+    { "metric": "Simulated topology coverage", "value": "1 / 2 / 3 / 5 / 10-device harness scenarios" },
+    { "metric": "Physical radio mesh latency", "value": "Pending multi-phone field run" }
+  ],
+  "limitations": [
+    "In-process transport harness validates routing logic, not physical BLE/Wi-Fi Direct radio latency or battery draw."
+  ]
+}

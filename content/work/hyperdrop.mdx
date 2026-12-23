@@ -1,0 +1,69 @@
+---
+title: "HyperDrop: zero-cloud Rust P2P transfer"
+slug: hyperdrop
+order: 2
+tagline: "Encrypted, air-gapped local device-to-device file transfer engine in Rust with BLAKE3 Merkle chunking, X25519 PFS, and SAS verification."
+status: "Prototype"
+ownership: "Entropy-Studios01 (5-person team)"
+thread: "Works without infrastructure"
+role: "Systems architecture, protocol & verification"
+year: "2026"
+stack: ["Rust", "Tauri v2", "React 19", "Kotlin", "Jetpack Compose", "BLAKE3", "X25519", "ChaCha20-Poly1305"]
+links:
+  repo: "https://github.com/Entropy-Studios01/hyperdrop"
+metrics:
+  - { label: "SIMD BLAKE3 tree hashing", value: "3.82 GB/s (63.92 ms)", verified: true, provenance: "Measured in-memory on 250 MB buffer via hyperdrop.exe bench (Win 11 x86_64, AVX2)" }
+  - { label: "Physical Wi-Fi adapter transfer", value: "166.13 MB/s (1,541 ms)", verified: true, provenance: "256 MiB over Wi-Fi adapter socket 25.20.9.64 bypassing loopback; 100% SHA-256 match" }
+  - { label: "Bounded streaming RAM", value: "<= 28 MB working set", verified: true, provenance: "Measured during 256 MiB streaming with 4 MiB chunk window; 15 ms abort unlink" }
+  - { label: "Automated & adversarial tests", value: "26 tests passing", verified: true, provenance: "8 core + 7 adversarial + 2 FFI + 3 JVM + 6 Android 15 emulator tests (physical phone pending)" }
+cover: "/work/hyperdrop/sending.png"
+screenshots:
+  - { src: "/work/hyperdrop/welcome.png", alt: "HyperDrop desktop welcome and peer discovery view", caption: "Peer discovery state before transfer initiation." }
+  - { src: "/work/hyperdrop/sending.png", alt: "HyperDrop active 1080px sending progress view", caption: "Chunked encrypted transfer progress in the Tauri desktop client." }
+  - { src: "/work/hyperdrop/receive-done.png", alt: "HyperDrop completed transfer verification view", caption: "Completed transfer with integrity verification and cleanup." }
+---
+
+## The problem
+
+Moving large files between a laptop and a phone on the same Wi-Fi usually means uploading to cloud storage over slow uplinks, trusting third-party servers, or dealing with proprietary OS-locked sharing tools. On hostile local networks (public Wi-Fi or shared campus hotspots), plaintext local transfers are exposed to eavesdropping and Man-in-the-Middle tampering.
+
+## Constraints
+
+- **Zero cloud, zero internet:** discovery, key exchange, chunk verification, and payload delivery must run entirely over LAN/UDP and TCP sockets.
+- **Hostile-network threat model:** assume an active adversary on the same Wi-Fi segment. Every session requires ephemeral forward secrecy (`X25519`), directional `ChaCha20-Poly1305` AEAD, and a 6-digit Short Authentication String (SAS) confirmation.
+- **Bounded memory footprint:** transferring 256 MiB+ files on mobile devices must never load full files into RAM.
+- **Fail-closed cleanup:** aborted or SAS-rejected sessions must leave zero partial or unverified files on disk.
+
+## What I built
+
+- **Rust workspace core (`hyperdrop-core`, `hyperdrop-cli`, `hyperdrop-ffi`):** 12-byte `HDRP` binary wire framing, 4 MiB streaming BLAKE3 Merkle chunks, `memmap2` zero-copy reads, `X25519` handshake (`16,592 handshakes/sec` on Windows 11), and RAII `DestinationFileGuard` / `StagingFileGuard` drop guards.
+- **Cross-platform clients:** Tauri v2 + React 19 desktop app (`hyperdrop-desktop`) and native Kotlin + Jetpack Compose Android client (`hyperdrop-android`) linked via `libhyperdrop_ffi.so`.
+- **Adversarial security & instrumentation suites:** tests explicitly verifying path-traversal rejection, oversized frame DoS protection (>64 KB control / >4.05 MB chunk), transcript MAC tampering, replay rejection, and mid-transfer cancellation cleanup.
+
+## How it works
+
+<ArchitectureDiagram id="hyperdrop" />
+
+## Result
+
+<Metrics />
+
+Measured on the Windows 11 host and physical Wi-Fi adapter (`25.20.9.64`, bypassing loopback) plus cross-device transfers between Windows 11 and an Android 15 emulator (`54.40 MB/s` Android→Windows, `23.15 MB/s` Windows→Android, exact SHA-256 match). Abruptly killing a 256 MiB transfer caused the receiver to exit in 15 ms and unlink partial files cleanly. Physical multi-phone field testing remains pending.
+
+## What I'd do differently
+
+- **Add a Wi-Fi Direct / hotspot-auto fallback earlier:** campus/institutional Wi-Fi networks often enable AP client isolation, blocking LAN UDP peer discovery even when both devices are on the same SSID.
+- **Automate physical-device ADB smoke runs in CI:** emulator instrumentation caught JNI lifecycle bugs early, but physical radio throughput varies sharply across real phone Wi-Fi chips.
+
+## Engineering decisions & rejected alternatives
+
+| Decision | Alternative rejected | Reason |
+| --- | --- | --- |
+| LAN UDP + TCP P2P sockets | Cloud relay server | Eliminates internet dependency and uplink bottlenecks for local transfers. |
+| 4 MiB streaming BLAKE3 chunks + `mmap` | Whole-file buffering in RAM | Keeps mobile working-set memory `<= 28 MB` on 256 MiB+ files. |
+| X25519 + 6-digit SAS eye check | Trust-on-first-use plaintext LAN | Prevents active MitM tampering on shared campus or public Wi-Fi segments. |
+| RAII `StagingFileGuard` drop cleanup | Manual post-error file deletion | Guarantees aborted or cancelled sessions unlink partial staging files in `15 ms`. |
+
+## Links
+
+- GitHub repository: [Entropy-Studios01/hyperdrop](https://github.com/Entropy-Studios01/hyperdrop)

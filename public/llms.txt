@@ -1,0 +1,15 @@
+# Ayush Yadav — Portfolio
+
+> Offline-first systems, autonomous security & media tooling, and shipped client software.
+> B.Tech undergrad student. 1st Place winner, Spirit 3.0 Buildathon (SecureScan+ & FinGuard).
+
+## Case Studies
+- [SecureScan+ & FinGuard](/work/securescan): 1st Place winner, Spirit 3.0 Buildathon — modular OWASP Top 10 (2025) scanner with SSRF DNS pinning and UPI QR parity checks.
+- [HyperDrop: zero-cloud Rust P2P transfer](/work/hyperdrop): Rust + Tauri + Kotlin P2P transfer engine with BLAKE3 Merkle chunking and X25519 + SAS.
+- [SETU: offline disaster-response mesh](/work/setu): Flutter/Kotlin BLE + Wi-Fi Direct SOS relay bridging offline disaster zones to a FastAPI triage dashboard.
+
+## Other Pages
+- [Home](/): Hero, verified proof strip, selected work, lab clusters, skills, contact.
+- [Failure Room](/failure-room): Interactive state-machine walkthrough for HyperDrop, SecureScan+, and SETU under fault injection.
+- [Offline Portfolio Write-up](/writing/offline-portfolio): How the 60-line service worker works, with a live browser cache inspector.
+- [Now](/now): Current monthly engineering and internship focus.

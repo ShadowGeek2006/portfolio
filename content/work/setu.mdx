@@ -1,0 +1,67 @@
+---
+title: "SETU: offline disaster-response mesh"
+slug: setu
+order: 4
+tagline: "Phone-to-phone BLE and Wi-Fi Direct SOS relay bridging offline disaster zones to an AI-triaged responder dashboard."
+status: "Prototype"
+ownership: "Entropy-Studios01 (5-person team)"
+thread: "Works without infrastructure"
+role: "Mesh routing, security review & architecture"
+year: "2026"
+stack: ["Flutter (Dart)", "Kotlin", "BLE", "Wi-Fi Direct", "React", "Vite", "Python", "FastAPI"]
+links:
+  repo: "https://github.com/Entropy-Studios01/SETU"
+metrics:
+  - { label: "Routing & queue invariants", value: "27 assertions passing (AdaptiveTtl & PriorityRelayQueue)", verified: true, provenance: "Verified across AdaptiveTtl and PriorityRelayQueue unit tests (strict CRITICAL priority + capped aging)." }
+  - { label: "Simulated topology coverage", value: "1 / 2 / 3 / 5 / 10-device harness scenarios", verified: true, provenance: "Exercised in mesh_harness_test.dart over an in-process transport covering disconnect-during-relay and replay rejection." }
+  - { label: "Physical radio mesh latency", value: "[TODO: add real metric]", verified: false, provenance: "Physical multi-phone BLE and Wi-Fi Direct field measurement pending." }
+cover: "/work/setu/dashboard-hero.png"
+screenshots:
+  - { src: "/work/setu/dashboard-hero.png", alt: "SETU responder control-room dashboard visual", caption: "Responder control-room dashboard asset for visualizing triaged SOS incidents." }
+---
+
+## The problem
+
+During floods, earthquakes, or mass-casualty emergencies, cellular towers and internet backhaul are often the first infrastructure to fail. People trapped inside an outage zone have no reliable path to transmit structured SOS alerts out to first responders waiting just beyond the dead zone.
+
+## Constraints
+
+- **Zero cellular assumption:** citizen and responder phones must relay SOS packets hop-by-hop over Bluetooth Low Energy (BLE) and Wi-Fi Direct until reaching any edge device with connectivity.
+- **Priority inversion prevention:** routine status updates must never starve `CRITICAL` SOS alerts inside congested relay buffers.
+- **Bounded hop amplification:** mesh relays need adaptive Time-to-Live (TTL) and deduplication so packets propagate without flooding small batteries or radios.
+- **Honest verification boundaries:** in-process transport harnesses verify algorithm correctness, not physical radio latency.
+
+## What I built
+
+- **`setu_app` (Flutter + native Kotlin bridge):** citizen & responder mobile app featuring `AdaptiveTtl`, `PriorityRelayQueue` (strictly prioritizing `CRITICAL` packets while preventing starvation via capped aging), duplicate/expired/unsigned packet filtering, and `MeshMetrics` instrumentation.
+- **`setu_dashboard` (React + Vite):** responder control-room web dashboard tracking incoming edge-uploaded SOS packets and triage severity.
+- **FastAPI AI-triage backend:** ingests mesh packets from connectivity-enabled edge devices, deduplicates relays, and exposes incident APIs.
+
+## How it works
+
+<ArchitectureDiagram id="setu" />
+
+## Result
+
+<Metrics />
+
+The pure-logic `AdaptiveTtl` and `PriorityRelayQueue` algorithms passed all 27 invariant assertions, and `mesh_harness_test.dart` exercises 1–10 device topologies, disconnect-during-relay, and unsigned/replayed packet rejection over an in-process transport. Real multi-device physical radio benchmarks and field demo recordings are the next validation step before calling hardware latency measured.
+
+## What I'd do differently
+
+- **Build the on-device metrics debug screen in the first sprint:** instrumenting `MeshMetrics` without wiring a live UI readout delayed collecting baseline physical-device numbers.
+- **Treat Dart/Kotlin logic parity via shared test vectors:** duplicating `AdaptiveTtl` across Dart and native Kotlin works, but feeding both from a single JSON vector suite eliminates silent drift.
+
+## Engineering decisions & rejected alternatives
+
+| Decision | Alternative rejected | Reason |
+| --- | --- | --- |
+| BLE + Wi-Fi Direct phone mesh | Cellular/SMS-only SOS | Continues relaying alerts when towers and backhaul fail during disasters. |
+| `PriorityRelayQueue` with capped aging | FIFO packet queue | Prevents routine status traffic from starving `CRITICAL` SOS alerts under congestion. |
+| `AdaptiveTtl` + deduplication | Unbounded flood routing | Bounds hop amplification so relays do not exhaust mobile batteries or radios. |
+| In-process mesh harness | Unverified manual testing only | Lets 27 routing invariants and 1–10 node failure cases run deterministically in CI. |
+
+## Links
+
+- GitHub repository: [Entropy-Studios01/SETU](https://github.com/Entropy-Studios01/SETU)
+- Demo screenshots & video: [TODO: add real metric]

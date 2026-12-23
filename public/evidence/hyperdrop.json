@@ -1,0 +1,28 @@
+{
+  "project": "HyperDrop",
+  "slug": "hyperdrop",
+  "verification": "self-reported",
+  "repository": "https://github.com/Entropy-Studios01/hyperdrop",
+  "environment": {
+    "os": "Windows 11 x86_64 (AVX2)",
+    "network": "Physical Wi-Fi adapter socket 25.20.9.64 (loopback bypassed) + Android 15 emulator",
+    "chunk_window": "4 MiB streaming BLAKE3 Merkle chunks"
+  },
+  "methodology": [
+    "In-memory BLAKE3 tree hashing measured via `hyperdrop.exe bench` on a 250 MB buffer.",
+    "Physical Wi-Fi transfer measured over 256 MiB payload with SHA-256 post-transfer verification.",
+    "Abort cleanup measured by killing an active 256 MiB transfer mid-stream."
+  ],
+  "results": [
+    { "metric": "SIMD BLAKE3 tree hashing", "value": "3.82 GB/s (63.92 ms)" },
+    { "metric": "Physical Wi-Fi adapter transfer", "value": "166.13 MB/s (1,541 ms, 100% SHA-256 match)" },
+    { "metric": "Cross-device emulator transfer", "value": "54.40 MB/s Android->Windows, 23.15 MB/s Windows->Android" },
+    { "metric": "Bounded streaming RAM", "value": "<= 28 MB working set" },
+    { "metric": "Abort cleanup latency", "value": "15 ms exit and staging file unlink" },
+    { "metric": "Automated & adversarial tests", "value": "26 tests passing (8 core, 7 adversarial, 2 FFI, 3 JVM, 6 Android 15 emulator)" }
+  ],
+  "limitations": [
+    "Physical multi-phone field testing across real mobile Wi-Fi radios remains pending.",
+    "Institutional Wi-Fi networks with AP client isolation block LAN UDP peer discovery."
+  ]
+}
