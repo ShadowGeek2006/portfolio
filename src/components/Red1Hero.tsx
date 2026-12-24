@@ -31,12 +31,12 @@ export function Red1Hero() {
     <section id="intro" className="red1-hero">
       <AmbientVisual variant="aurora-grid" />
       <div className="red1-hero-grid">
-        {/* Left: Greeting + Stacked Name + Spirit 3.0 Winner Pill */}
+        {/* Left: Greeting + Stacked Name + Rotating Role + Spirit 3.0 Winner Pill */}
         <motion.div
           initial={reduced ? false : { opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="red1-hero-left"
+          className="red1-hero-copy"
         >
           <p className="red1-kicker">Hello! I&apos;m</p>
           <h1 className="red1-name">
@@ -44,13 +44,37 @@ export function Red1Hero() {
             <br />
             YADAV
           </h1>
+
+          <motion.div
+            initial={reduced ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            className="red1-hero-role"
+          >
+            <p className="red1-kicker red1-role-kicker">A</p>
+            <div className="red1-role-stack" aria-live="polite">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`${lineA}-${lineB}`}
+                  initial={reduced ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduced ? undefined : { opacity: 0, y: -16 }}
+                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <span className="red1-role-accent">{lineA}</span>
+                  <span>{lineB}</span>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </motion.div>
+
           <div className="red1-winner-pill">
             <span aria-hidden="true">★</span>
             <span>1st Place · Spirit 3.0 Buildathon</span>
           </div>
         </motion.div>
 
-        {/* Center: Glowing Blended Portrait with dual-tone pink/violet rim */}
+        {/* Right: Glowing Blended Portrait with dual-tone pink/violet rim */}
         <motion.div
           initial={reduced ? false : { opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -64,33 +88,9 @@ export function Red1Hero() {
               alt={`${SITE.name} — Full-Stack Developer`}
               fill
               priority
-              sizes="(min-width: 1024px) 400px, 82vw"
+              sizes="(min-width: 1024px) 440px, 82vw"
               className="object-cover object-top"
             />
-          </div>
-        </motion.div>
-
-        {/* Right: Rotating Stacked Role */}
-        <motion.div
-          initial={reduced ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-          className="red1-hero-right"
-        >
-          <p className="red1-kicker">A</p>
-          <div className="red1-role-stack" aria-live="polite">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={`${lineA}-${lineB}`}
-                initial={reduced ? false : { opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduced ? undefined : { opacity: 0, y: -16 }}
-                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <span className="red1-role-accent">{lineA}</span>
-                <span>{lineB}</span>
-              </motion.div>
-            </AnimatePresence>
           </div>
         </motion.div>
       </div>

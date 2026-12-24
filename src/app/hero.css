@@ -294,7 +294,7 @@
   }
 }
 
-/* ── Hero Section (3-column: Hello Name | Glowing Portrait | Rotating Role) ── */
+/* ── Hero Section (2-column: Intro + Role left | Glowing Portrait right) ── */
 .red1-hero {
   position: relative;
   z-index: 2;
@@ -307,16 +307,19 @@
 
 .red1-hero-grid {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1380px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 440px) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(300px, 460px);
   align-items: center;
-  gap: clamp(20px, 3vw, 48px);
+  gap: clamp(32px, 5vw, 84px);
 }
 
-.red1-hero-left {
+.red1-hero-copy {
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .red1-kicker {
@@ -328,7 +331,7 @@
 }
 
 .red1-name {
-  font-size: clamp(2.6rem, 4.7vw, 4.45rem);
+  font-size: clamp(2.8rem, 5.2vw, 4.9rem);
   font-weight: 600;
   line-height: 0.94;
   letter-spacing: -0.02em;
@@ -337,8 +340,19 @@
   margin: 0;
 }
 
+.red1-hero-role {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.red1-role-kicker {
+  margin: 0 0 4px;
+}
+
 .red1-winner-pill {
-  margin-top: 22px;
+  margin-top: 26px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -352,12 +366,14 @@
   color: var(--accent);
 }
 
-/* Center glowing blended portrait */
+/* Right glowing blended portrait */
 .red1-hero-portrait-wrap {
   position: relative;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
+  justify-self: end;
+  width: 100%;
 }
 
 .red1-portrait-halo {
@@ -367,8 +383,8 @@
   border-radius: 50%;
   background-color: rgb(245, 155, 248);
   box-shadow: inset 66px 35px 85px rgba(85, 0, 255, 0.65);
-  filter: blur(55px);
-  opacity: 0.72;
+  filter: blur(58px);
+  opacity: 0.68;
   z-index: 0;
   pointer-events: none;
 }
@@ -376,22 +392,16 @@
 .red1-portrait-frame {
   position: relative;
   z-index: 1;
-  width: min(100%, 400px);
+  width: min(100%, 440px);
   aspect-ratio: 4 / 5;
   border-radius: 26px;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, black 62%, transparent 99%);
-  mask-image: linear-gradient(to bottom, black 62%, transparent 99%);
-}
-
-.red1-hero-right {
-  z-index: 2;
-  text-align: right;
-  justify-self: end;
+  -webkit-mask-image: linear-gradient(to bottom, black 64%, transparent 99%);
+  mask-image: linear-gradient(to bottom, black 64%, transparent 99%);
 }
 
 .red1-role-stack {
-  font-size: clamp(2.1rem, 3.85vw, 3.6rem);
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
   font-weight: 700;
   line-height: 0.98;
   letter-spacing: -0.025em;
@@ -412,13 +422,18 @@
   .red1-hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
+    gap: 36px;
   }
-  .red1-hero-right {
-    text-align: center;
+  .red1-hero-copy,
+  .red1-hero-role {
+    align-items: center;
+  }
+  .red1-hero-portrait-wrap {
+    justify-content: center;
     justify-self: center;
   }
   .red1-portrait-frame {
-    width: min(82vw, 320px);
+    width: min(82vw, 340px);
   }
 }
 
